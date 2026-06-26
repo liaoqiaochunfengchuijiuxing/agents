@@ -625,9 +625,11 @@ class CodexAdapter(HarnessAdapter):
         entries = []
         for p in plugins:
             pj = p.plugin_json or {}
+            description = (pj.get("description") or "").strip() or p.name
             entries.append(
                 {
                     "name": p.name,
+                    "description": description,
                     "source": {"source": "local", "path": f"./plugins/{p.name}"},
                     "policy": {"installation": "AVAILABLE", "authentication": "ON_USE"},
                     "category": pj.get("category") or "Coding",

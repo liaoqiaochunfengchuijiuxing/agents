@@ -637,6 +637,12 @@ class CodexAdapter(HarnessAdapter):
             )
         return {
             "name": root.get("name", "claude-code-workflows"),
+            "description": (
+                (root.get("metadata") or {}).get("description")
+                or root.get("description")
+                or root.get("name")
+                or "claude-code-workflows"
+            ),
             "plugins": entries,
         }
 
